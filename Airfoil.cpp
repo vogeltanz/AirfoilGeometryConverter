@@ -175,7 +175,13 @@ void Airfoil::ExportMesh(string file_name, string format, string mshMin, string 
 	string file_nameCopy = file_name;
 	string formatCopy = format;
 	
-	string commandString = "gmsh.exe \"%s\" -2 -o \"%s\" -format \"%s\" -clmin %s -clmax %s";
+	// Gmsh is invoked as "gmsh.exe" only on Windows; on Linux/macOS the executable is "gmsh"
+#ifdef _WIN32
+	const char* gmshExecutable = "gmsh.exe";
+#else
+	const char* gmshExecutable = "gmsh";
+#endif
+	string commandString = string(gmshExecutable) + " \"%s\" -2 -o \"%s\" -format \"%s\" -clmin %s -clmax %s";
 	char command[2048];
 	sprintf (command, commandString.c_str(),
 					file_nameCopy.append(".geo").c_str(),
